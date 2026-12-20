@@ -394,6 +394,6 @@ blahaj{example_flag_idk_676767}
 
 damn that was a whole lot of yap. and i finally managed to bypass a 20 year old security mitigation :D 
 
-TIL how to defeat ASLR and obtain canary with a fmtstr leak and that stack alignment needs to be taken into consideration when performing ret2win. and also, keep your printfs safe and not print the buffer straight :D
+TIL how to defeat ASLR and obtain canary with a fmtstr leak and that stack alignment needs to be taken into consideration when performing ret2win. and also, keep your printfs safe [printf("%s", buf), not printf(buf)].
 
 if you made it to the end thanks for reading! this will be the first of many more to come, it was quite fun to document the process and have something tangible produced at the end of this challenge.
