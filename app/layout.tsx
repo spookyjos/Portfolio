@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import AsciiBg from "@/components/AsciiBg";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,6 +44,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="bg-neutral-900">
       <body className="bg-neutral-900 text-slate-100">
+        <AsciiBg />
         <Navbar />
         <main className="pt-8">
           {children}

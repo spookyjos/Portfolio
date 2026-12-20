@@ -1,5 +1,6 @@
 import AboutMeSection from "@/components/AboutMeSection";
 import ProjectsSection from "@/components/ProjectsSection";
+import WriteupsSection from "@/components/WriteupsSection";
 import AchievementsSection from "@/components/AchievementsSection";
 import SkillsSection from "@/components/SkillsSection";
 import ExperienceSection from "@/components/ExperienceSection";
@@ -17,6 +18,7 @@ export default function Home() {
         {/* Page Components */}
         <AboutMeSection />
         <ProjectsSection />
+        <WriteupsSection />
         <AchievementsSection />
         <SkillsSection />
         <ExperienceSection />

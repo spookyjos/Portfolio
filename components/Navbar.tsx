@@ -23,6 +23,7 @@ export default function Navbar() {
             <div className="hidden md:flex gap-8 text-sm font-medium">
               <a href="#ABOUTME" className="hover:text-sky-400 transition">About</a>
               <a href="#PROJECTS" className="hover:text-sky-400 transition">Projects</a>
+              <a href="#WRITEUPS" className="hover:text-sky-400 transition">Writeups</a>
               <a href="#ACHIEVEMENTS" className="hover:text-sky-400 transition">Achievements</a>
             </div>
 
@@ -62,6 +63,9 @@ export default function Navbar() {
           </a>
           <a href="#PROJECTS" onClick={() => setIsOpen(false)} className="hover:text-sky-400 transition">
             Projects
+          </a>
+          <a href="#WRITEUPS" onClick={() => setIsOpen(false)} className="hover:text-sky-400 transition">
+            Writeups
           </a>
           <a href="#ACHIEVEMENTS" onClick={() => setIsOpen(false)} className="hover:text-sky-400 transition">
             Achievements
