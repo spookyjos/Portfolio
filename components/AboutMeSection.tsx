@@ -89,7 +89,7 @@ export default function AboutMeSection() {
       </p>
       <p className="font-sans text-lg md:text-2xl font-semibold tracking-tight text-slate-100 mx-6 md:mx-28">
         Hi! I'm currently a second year student under the Singapore University of Technology and
-        Design (SUTD). In my free time, I like to bouldering and drums on the side while pursuing my main goal of getting good at manually solving web and pwn CTF challenges and Bug Bounties. 
+        Design (SUTD). In my free time, I like bouldering and playing drums on the side while pursuing my main goal of getting good at manually solving web and pwn CTF challenges and Bug Bounties. 
       </p>
     </div>
   );
