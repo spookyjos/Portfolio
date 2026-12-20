@@ -152,6 +152,9 @@ body:has(.writeup-modal[open]) { overflow: hidden; }
   padding: 1rem 1.25rem; overflow-x: auto; font-size: .82rem; line-height: 1.6; tab-size: 4;
 }
 .prose pre code { font-size: inherit; background: none; border: 0; padding: 0; }
+/* Shiki output: keep the site's own frame (above); theme only colours tokens. */
+.prose pre.shiki { color: var(--text-2); }
+.prose pre.shiki code { display: block; width: fit-content; min-width: 100%; }
 .prose img { border-radius: 8px; border: 1px solid var(--border); }
 
 /* ---------- Disassembly graph modal ---------- */

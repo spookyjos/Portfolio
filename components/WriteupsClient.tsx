@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import DisasmGraph from "./DisasmGraph";
 import type { Writeup } from "@/lib/writeups";
 
@@ -82,25 +80,9 @@ export default function WriteupsClient({ writeups }: { writeups: Writeup[] }) {
               </button>
             </header>
             <div className="writeup-modal-body">
-              <div className="prose">
-                <ReactMarkdown
-                  remarkPlugins={[remarkGfm]}
-                  components={{
-                    // Resolve images stored alongside the writeup: a relative src
-                    // like "diagram.png" -> "/writeups/<slug>/diagram.png".
-                    img: ({ src, alt, ...props }) => {
-                      let s = typeof src === "string" ? src : "";
-                      if (s && !/^(https?:)?\/\//.test(s) && !s.startsWith("/")) {
-                        s = `/writeups/${w.name}/${s.replace(/^\.\//, "")}`;
-                      }
-                      // eslint-disable-next-line @next/next/no-img-element
-                      return <img src={s} alt={alt ?? ""} {...props} />;
-                    },
-                  }}
-                >
-                  {w.md}
-                </ReactMarkdown>
-              </div>
+              {/* HTML is rendered at build time from our own writeup files
+                  (see lib/writeups.ts) — not user input, so no injection surface. */}
+              <div className="prose" dangerouslySetInnerHTML={{ __html: w.html }} />
             </div>
           </div>
         </dialog>

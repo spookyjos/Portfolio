@@ -1,5 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { Root } from "hast";
+import { unified } from "unified";
+import remarkParse from "remark-parse";
+import remarkGfm from "remark-gfm";
+import remarkRehype from "remark-rehype";
+import rehypeStringify from "rehype-stringify";
+import rehypeShiki from "@shikijs/rehype";
+import { visit } from "unist-util-visit";
 
 /**
  * A writeup = one folder under public/writeups/<slug>/ containing:
@@ -22,7 +30,7 @@ export type Writeup = {
   title: string;
   tag: string;
   summary: string; // card preview
-  md: string; // body Markdown (frontmatter stripped)
+  html: string; // body rendered to HTML (frontmatter stripped, code highlighted)
   asm?: string; // objdump listing, when present
   order?: number;
 };
@@ -46,7 +54,52 @@ function parseFrontmatter(raw: string): { data: Record<string, string>; body: st
   return { data, body: raw.slice(m[0].length) };
 }
 
-export function getWriteups(): Writeup[] {
+/**
+ * Rewrite image sources that are stored alongside the writeup:
+ *   "diagram.png" / "./diagram.png"  ->  "/writeups/<slug>/diagram.png"
+ * Absolute URLs and root-relative paths are left untouched.
+ */
+function rehypeRewriteImages(options: { slug: string }) {
+  return (tree: Root) => {
+    visit(tree, "element", (node) => {
+      if (node.tagName !== "img") return;
+      const src = node.properties?.src;
+      if (typeof src !== "string" || !src) return;
+      if (/^(https?:)?\/\//.test(src) || src.startsWith("/")) return;
+      node.properties!.src = `/writeups/${options.slug}/${src.replace(/^\.\//, "")}`;
+    });
+  };
+}
+
+/**
+ * Markdown -> HTML at build time, with Shiki syntax highlighting for fenced
+ * code blocks. Shiki's inline background is stripped so the site's own
+ * `.prose pre` framing governs the block; only the token colours come from the
+ * theme. Unknown/custom fence labels (e.g. ```kyc) fall back to plain text.
+ */
+async function renderMarkdown(body: string, slug: string): Promise<string> {
+  const file = await unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    .use(remarkRehype)
+    .use(rehypeRewriteImages, { slug })
+    .use(rehypeShiki, {
+      theme: "github-dark",
+      fallbackLanguage: "text",
+      transformers: [
+        {
+          pre(node) {
+            if (node.properties) delete node.properties.style;
+          },
+        },
+      ],
+    })
+    .use(rehypeStringify)
+    .process(body);
+  return String(file);
+}
+
+export async function getWriteups(): Promise<Writeup[]> {
   if (!fs.existsSync(WRITEUPS_DIR)) return [];
   const writeups: Writeup[] = [];
 
@@ -69,7 +122,7 @@ export function getWriteups(): Writeup[] {
       title: data.title ?? slug,
       tag: data.tag ?? "",
       summary: data.summary ?? "",
-      md: body,
+      html: await renderMarkdown(body, slug),
       asm: asmFile ? fs.readFileSync(path.join(dir, asmFile), "utf8") : undefined,
       order: data.order !== undefined ? Number(data.order) : undefined,
     });
